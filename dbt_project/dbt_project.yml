@@ -1,0 +1,17 @@
+name: 'lakehouse_llm_pipeline'
+version: '1.0.0'
+config-version: 2
+
+profile: 'lakehouse_profile'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  lakehouse_llm_pipeline:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: incremental

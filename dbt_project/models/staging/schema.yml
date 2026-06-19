@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: lakehouse_bronze
+    database: raw_zone
+    schema: application
+    tables:
+      - name: application_raw_logs
+
+models:
+  - name: stg_raw_logs
+    description: "Слой очистки сырых логов для пайплайнов ИИ."
+    columns:
+      - name: log_id
+        tests:
+          - unique
+          - not_null
+      - name: session_id
+        tests:
+          - not_null
+      - name: record_timestamp
+        tests:
+          - not_null
